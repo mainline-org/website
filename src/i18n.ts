@@ -135,7 +135,7 @@ export const uiCopy: Record<Locale, {
       hub: "Hub",
     },
     footer: {
-      tagline: "Memoria nativa en Git para coding agents.",
+      tagline: "Registros de intención nativos en Git para agentes.",
       product: "Producto",
       writing: "Lecturas",
       hub: "Hub",
@@ -477,62 +477,89 @@ $ mainline seal
     },
   },
   es: {
-    metaTitle: "Mainline - Memoria nativa en Git para coding agents",
-    metaDescription: "Mainline da a los agentes de código el porqué histórico antes de editar lo que existe hoy.",
-    ogTitle: "Mainline: memoria para agentes",
-    ogDescription: "Memoria del repo antes de que los agentes editen código.",
-    twitterTitle: "Mainline: memoria del repo nativa en Git para coding agents",
-    twitterDescription: "Memoria antes del diff: decisiones, riesgos y restricciones.",
-    eyebrow: "Memoria nativa en Git para coding agents",
-    heading: "Memoria del repo antes del diff.",
-    lede: "Mainline da a los agentes de código el porqué histórico antes de editar: enfoques abandonados, decisiones superadas, restricciones de review, riesgos e intenciones en curso.",
-    primaryCta: "Leer docs",
+    metaTitle: "Mainline - Git para la era de la IA",
+    metaDescription: "Mainline permite que los agentes guarden la intención y las decisiones del desarrollador junto con el código en Git, para que los equipos colaboren sobre criterio de ingeniería con el mismo flujo de Git.",
+    ogTitle: "Mainline: Git para la era de la IA",
+    ogDescription: "Guarda las decisiones de los agentes junto con el código en Git.",
+    twitterTitle: "Mainline: Git para la era de la IA",
+    twitterDescription: "Sin transcripciones largas ni otro servicio de memoria. El criterio de ingeniería duradero vuelve al repo.",
+    eyebrow: "Registros de intención nativos en Git",
+    heading: "Git para la era de la IA.",
+    lede: "Mainline permite que los agentes guarden automáticamente la intención y las decisiones del desarrollador junto con el código en tu repo Git.",
+    primaryCta: "Ver integración",
     secondaryCta: "Leer ensayo",
     install: "Instalar",
     installAria: "Comando de instalación",
     visualAria: "Vista previa de contexto de Mainline",
-    terminalSnippet: `$ mainline context --current --json
-{
-  "anti_patterns": [
-    {
-      "what": "no terminar la cola Redis",
-      "why": "Redis se abandonó tras duplicar eventos de billing por replication lag",
-      "severity": "high"
-    }
-  ],
-  "suggested_next_step": "usar el camino con Postgres advisory locks"
-}`,
+    terminalSnippet: `$ mainline preflight --json
+# Lee primero el historial, las decisiones y los riesgos del repo
+
+$ mainline start "Limpiar export antiguo"
+$ mainline append "Mantener legacy CSV hasta completar la migración de clientes"
+$ mainline seal
+# Escribe este criterio de vuelta en Git`,
     intentCard: {
-      label: "Memoria antes de editar",
-      title: "La trampa de Redis",
+      label: "Datos guardados en tu repo Git",
+      title: "Flujo nativo de Git",
       rows: [
-        ["El agente ve", "redis.go + TODO"],
-        ["Mainline dice", "camino abandonado"],
-        ["Resultado", "evita el diff equivocado"],
+        ["Guardado como", "Git refs y notes"],
+        ["Colaboración", "fetch, branch, merge"],
+        ["Lectura/escritura", "los agentes usan Git automáticamente"],
       ],
     },
     wedge: {
-      eyebrow: "El wedge",
-      heading: "Instala una vez. Tus agentes recuerdan el intent del repo antes de editar.",
+      eyebrow: "Posicionamiento central",
+      heading: "No es otro sistema de memoria. Git lleva la memoria de los agentes.",
       paragraphs: [
-        "Los humanos no deberían memorizar otro flujo. Mainline es una capa de memoria nativa en Git que los agentes pueden consultar antes de cambios no triviales.",
-        "Un buen run es simple: el agente pregunta qué aprendió el repo, hace el cambio y registra el nuevo intent para el siguiente agente.",
+        "El historial del código ya vive en Git. Mainline pone cada criterio de ingeniería importante del agente en la misma base de colaboración.",
+        "Los equipos no necesitan guardar conversaciones completas ni inventar otro servicio compartido. Los agentes leen criterio histórico desde Git, terminan el trabajo y escriben el nuevo criterio de vuelta en Git.",
       ],
       cards: [
-        ["El agente ve un TODO de Redis", "El código actual parece una cola pendiente."],
-        ["Mainline devuelve historia", "Redis fue abandonado tras duplicar eventos de billing."],
-        ["El agente evita el camino viejo", "El diff sigue la decisión actual en vez de revivir la anterior."],
+        ["El agente va a editar", "Primero lee por qué existe esa parte del código."],
+        ["Git sincroniza criterio", "Compañeros, ramas y forks reciben el mismo historial de decisiones."],
+        ["La review empieza por la intención", "El reviewer ya no tiene que inferir lo que el agente quería solo desde el diff."],
       ],
     },
     metrics: [
-      ["Antes", "Los agentes leen memoria del repo antes de cambios no triviales."],
-      ["Evita", "Caminos abandonados y decisiones superadas aparecen antes del diff."],
-      ["Propio", "La memoria viaja con el repo, no con un proveedor de agente."],
+      ["Registrar", "La intención, los tradeoffs y las zonas prohibidas del agente se guardan con el código."],
+      ["Sincronizar", "El equipo recibe el mismo historial de decisiones a través de Git."],
+      ["Evitar", "Los futuros agentes ven trampas pasadas y límites de alto riesgo antes de editar."],
     ],
+    preview: {
+      decisionLedger: {
+        heading: "Mainline no registra código ni conversaciones de IA. Registra la intención del desarrollador y las decisiones clave que los agentes destilan del trabajo.",
+        intro: "Los chats son demasiado largos, las descripciones de PR llegan tarde y los comentarios de código son demasiado locales. Mainline comprime el criterio de ingeniería que futuros agentes necesitan en intent records dentro del repo.",
+        rows: [
+          ["Rutas abandonadas", "No repetir rutas ya descartadas", "Los enfoques probados y abandonados pueden no aparecer nunca en el código. Mainline los registra para que el siguiente agente vea la trampa antes de caer."],
+          ["Conflictos vivos", "Detectar conflictos lógicos antes que Git conflicts", "Otro agente puede haber cambiado lógica de producto y producido un intent antes de abrir PR. Los demás agentes pueden verlo temprano y evitar el conflicto desde el principio."],
+          ["Zonas de riesgo", "Leer restricciones del módulo antes de editar", "Parte del código puede parecer extraña y los comentarios no siempre alcanzan. Mainline le dice al agente qué restricciones explícitas tiene cada módulo."],
+          ["Intent en review", "De mirar código a mirar intención", "El reviewer ve no solo el diff, sino el objetivo original, el razonamiento y las decisiones clave de quien implementó el cambio."],
+        ],
+      },
+      gitNative: {
+        heading: "Colabora sobre decisiones de agentes como colaboras sobre código.",
+        intro: "Mainline reutiliza el modelo de colaboración maduro de Git. Sin una nueva base de datos de memoria, sin lock-in de plataforma y sin meter cada transcript de agente en el repo.",
+        cards: [
+          ["Fetch", "Recibe intents sellados del equipo y de otros agentes."],
+          ["Branch", "Registra el objetivo, los giros y la validación de esta tarea en la rama actual."],
+          ["Merge", "Vincula los commits mergeados con las decisiones que los produjeron."],
+          ["Fork", "Contribuidores externos pueden traer sus intents a la review upstream."],
+        ],
+      },
+      agentOperated: {
+        heading: "Operado por los propios agentes.",
+        text: "Mainline usa agent hooks, skills y CLI para leer y escribir intent. Los usuarios mantienen su workflow actual de AI coding: piden el cambio, revisan el diff y hacen review como siempre.",
+        items: [
+          ["Agent hooks", "Llevan los intents del repo al contexto al empezar una tarea y antes del handoff."],
+          ["Skill", "Enseña a distintos agentes cuándo leer, cuándo escribir y cuándo parar para pedir juicio humano."],
+          ["CLI", "Escribe intents en Git refs y notes, y colabora mediante fetch, branch y merge."],
+        ],
+      },
+    },
     selfHub: {
       eyebrow: "Self-dogfood",
       heading: "Mainline publica su propio Hub de intent.",
-      text: "Este es el Mainline Hub generado por el propio proyecto Mainline, con registros de intent reales del desarrollo diario. Cuando tu proyecto adopte Mainline, podrá generar un Hub similar para revisar decisiones históricas, riesgos y trabajo en curso.",
+      text: "Este es el Mainline Hub generado por el propio proyecto Mainline, con registros de intent reales del desarrollo diario. Cuando tu proyecto adopte Mainline, puede usar la misma vista para revisar decisiones históricas, riesgos y trabajo en curso.",
       cta: "Abrir el Hub live",
       aria: "Estadísticas del Hub live de Mainline",
       live: "Snapshot estático live",
@@ -564,49 +591,49 @@ $ mainline seal
       },
     },
     failure: {
-      eyebrow: "El fallo",
-      heading: "Código razonable. Razón histórica equivocada.",
+      eyebrow: "El modo de fallo",
+      heading: "Código razonable. Motivo histórico equivocado.",
       paragraphs: [
-        "Un agente puede buscar en el repo, ver un TODO y terminar una cola Redis a medio hacer. Pero si el equipo ya abandonó Redis por eventos duplicados de billing, esa es la acción equivocada.",
-        "La búsqueda de código dice qué existe ahora. Mainline registra la memoria de decisiones que explica qué no debe repetirse.",
+        "Un agente puede buscar en el repo, ver un TODO y terminar una cola Redis a medio hacer. Pero si el equipo ya abandonó Redis por eventos duplicados de billing, esa acción puede estar mal.",
+        "La búsqueda de código dice qué existe ahora. Mainline registra el criterio que explica qué no debe repetirse.",
       ],
     },
     features: [
-      ["Memoria antes de editar", "Los agentes leen decisiones, riesgos, restricciones y anti-patterns antes de cambios no triviales."],
-      ["Intent para review", "Reviewers comparan la implementación contra el porqué declarado, no contra una intención inferida desde el diff."],
-      ["Governance de intent", "Los equipos ven coverage gaps, intents de baja calidad, cambios riesgosos y trabajo en curso que se solapa."],
-      ["Memoria a largo plazo", "Futuros maintainers saben qué se intentó, qué se abandonó, qué se sustituyó y qué commits lo implementaron."],
+      ["Evitar errores repetidos", "Rutas descartadas, experimentos fallidos y zonas prohibidas aparecen antes de que el agente edite."],
+      ["Detectar conflictos vivos", "El agente puede ver intents de otras ramas antes de que el conflicto llegue a Git."],
+      ["Sincronizar al equipo", "Personas nuevas, reviewers y otros agentes leen el criterio actual del proyecto desde Git."],
+      ["Entender la review", "Cada diff importante puede enlazarse con su objetivo, tradeoffs, validación y alternativas rechazadas."],
     ],
     workflow: {
       eyebrow: "Loop del agente",
-      heading: "Leer intent previo. Hacer el cambio. Registrar nuevo intent.",
+      heading: "Lee historial. Hace el trabajo. Sella el criterio.",
       steps: [
-        ["mainline context --current --json", "Recupera memoria del repo antes de editar."],
-        ["mainline start \"Add JWT auth\"", "Declara una unidad real de trabajo."],
-        ["mainline append \"Implemented middleware\"", "Registra decisiones, pivots y riesgos."],
-        ["mainline seal", "Preserva el registro duradero de decisión."],
+        ["mainline preflight --json", "Confirma la rama actual, decisiones históricas y riesgos de colaboración."],
+        ["mainline start \"Limpiar export antiguo\"", "Convierte el objetivo del usuario en un intent claro."],
+        ["mainline append \"Mantener ruta compatible\"", "Registra hallazgos clave, giros y validación."],
+        ["mainline seal", "Escribe por qué se hizo así de vuelta en Git."],
       ],
     },
     audiences: [
-      ["Para solo builders", "Conserva continuidad entre agentes, ramas y futuras sesiones. Tu siguiente agente debe saber por qué el anterior abandonó un enfoque."],
-      ["Para equipos", "Comparte la verdad del repo antes del review: proposed work, restricciones por archivo, open risks e intent coverage."],
+      ["Para builders independientes", "Si el agente de hoy abandona un plan, otro agente dentro de tres semanas debería saber por qué."],
+      ["Para equipos", "Convierte el progreso de los agentes, las restricciones históricas y la lógica de review en hechos del repo que todos pueden fetch."],
     ],
     choices: {
       eyebrow: "Decisiones",
       heading: "Memoria del repo, no vigilancia de productividad.",
       cards: [
-        ["Intent, no transcript", "Mainline registra intent duradero, no cada token de una sesión AI."],
+        ["Intent, no transcript", "Mainline registra criterio de ingeniería duradero, no cada token de una sesión de IA."],
         ["Antes de editar, no después", "El momento clave es antes de que el agente reviva un camino abandonado."],
         ["Del repo, no del proveedor", "La memoria viaja con el repo aunque cambie la herramienta de agente."],
-        ["Git-native", "Refs y notes son el registro base; una capa hosted puede venir después."],
+        ["Nativo en Git", "Refs y notes son el registro base; una capa hosted puede venir después."],
         ["Agnóstico al agente", "Codex, Claude Code, Cursor, Copilot, Windsurf o agentes internos deben poder usarlo."],
-        ["Contexto de review", "Mainline ayuda a revisar intent; no es un ranking de desarrolladores."],
+        ["Contexto de review", "Mainline ayuda a revisar intención; no es un ranking de desarrolladores."],
       ],
     },
     cta: {
       eyebrow: "Public alpha",
-      heading: "Los coding agents deben heredar memoria de ingeniería.",
-      text: "Mainline ya es usable por equipos tempranos que quieren memoria del repo, nativa en Git, antes de que cambios generados por agentes lleguen a review.",
+      heading: "El código va a Git. El criterio del agente también debería.",
+      text: "Mainline es para equipos que ya usan agentes en flujos de ingeniería reales y empiezan a preocuparse por la pérdida de contexto. Esperamos vuestro feedback.",
       github: "Ver en GitHub",
       designPartner: "Ser design partner",
     },

@@ -10,7 +10,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = homeCopy[locale];
-const usesIntentHome = locale === "en" || locale === "zh";
+const usesIntentHome = locale === "en" || locale === "zh" || locale === "es";
 const intentPreview = usesIntentHome ? homeCopy[locale].preview : null;
 const hubSnapshot = loadHubSnapshot();
 const dateLocales: Record<Locale, string> = {
