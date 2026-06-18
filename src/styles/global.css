@@ -1008,6 +1008,286 @@ html:lang(zh-CN) .article-body {
   font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
 }
 
+.intent-home-landing {
+  --paper: #f4f7f1;
+  --panel: #fffffb;
+  --ink: #10130f;
+  --muted: #536052;
+  --line: #ccd7c9;
+  --line-strong: #10130f;
+  --green: #00a878;
+  --green-dark: #05755f;
+  --amber: #d7f66a;
+  --shadow: 0 28px 90px rgba(16, 19, 15, 0.12);
+}
+
+.intent-home-landing h1,
+.intent-home-landing h2,
+.intent-home-landing h3,
+.intent-home-landing .metric,
+.intent-home-landing .intent-card h2,
+html:lang(zh-CN) .intent-home-landing h1,
+html:lang(zh-CN) .intent-home-landing h2,
+html:lang(zh-CN) .intent-home-landing h3,
+html:lang(zh-CN) .intent-home-landing .metric,
+html:lang(zh-CN) .intent-home-landing .intent-card h2 {
+  font-family: "Aptos", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.intent-home-landing .eyebrow {
+  border-radius: 8px;
+  background: var(--amber);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.intent-home-hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+  gap: 48px;
+}
+
+.intent-home-hero h1 {
+  max-width: 15ch;
+  font-size: clamp(3rem, 5.7vw, 5.4rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.intent-home-hero .hero-lede {
+  max-width: 600px;
+  color: #334033;
+  font-size: clamp(1.08rem, 2.2vw, 1.28rem);
+}
+
+.intent-home-hero .terminal-card {
+  transform: rotate(-0.8deg);
+}
+
+.intent-home-hero .terminal-card pre {
+  min-height: 330px;
+}
+
+.intent-home-hero .intent-card {
+  background: #eef8df;
+  transform: rotate(1.2deg);
+}
+
+.intent-home-landing .intent-card p,
+.intent-home-landing .intent-card dt {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.intent-section-header {
+  display: grid;
+  gap: 18px;
+  max-width: none;
+}
+
+.intent-section-header h2 {
+  margin-bottom: 0;
+  font-size: clamp(2.1rem, 4.6vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.04;
+}
+
+.intent-section-header p {
+  max-width: none;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.14rem;
+  line-height: 1.8;
+}
+
+.intent-decision-ledger {
+  display: grid;
+  gap: 34px;
+}
+
+.intent-decision-ledger > .intent-section-header {
+  width: 100%;
+}
+
+.intent-ledger-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 2px solid var(--ink);
+}
+
+.intent-ledger-list article {
+  display: grid;
+  grid-template-columns: 180px minmax(220px, 0.7fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 24px 0;
+}
+
+.intent-ledger-list span {
+  width: fit-content;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: var(--panel);
+  color: var(--green-dark);
+  font-weight: 900;
+}
+
+.intent-ledger-list h3 {
+  margin-bottom: 0;
+  font-size: clamp(1.36rem, 2.8vw, 2rem);
+  font-weight: 900;
+  line-height: 1.16;
+}
+
+.intent-ledger-list p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.72;
+}
+
+.intent-git-band {
+  border-block: 2px solid var(--ink);
+  background:
+    linear-gradient(135deg, rgba(0, 168, 120, 0.22), transparent 36%),
+    #171b15;
+  color: var(--paper);
+}
+
+.intent-git-native {
+  display: grid;
+  gap: 34px;
+}
+
+.intent-git-band .intent-section-header p {
+  color: rgba(247, 245, 239, 0.72);
+}
+
+.intent-git-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.intent-git-grid article {
+  min-height: 190px;
+  border: 1px solid rgba(247, 245, 239, 0.26);
+  border-radius: 8px;
+  padding: 20px;
+  background: rgba(255, 255, 251, 0.06);
+}
+
+.intent-git-grid code {
+  display: block;
+  margin-bottom: 42px;
+  color: var(--amber);
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.intent-git-grid p {
+  margin-bottom: 0;
+  color: rgba(247, 245, 239, 0.78);
+  line-height: 1.7;
+}
+
+.intent-agent-operated {
+  padding-top: 56px;
+}
+
+.intent-agent-operated-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(360px, 1.18fr);
+  gap: 34px;
+  align-items: stretch;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 34px;
+  background:
+    linear-gradient(120deg, rgba(215, 246, 106, 0.36), transparent 52%),
+    #fffffb;
+  box-shadow: 8px 8px 0 rgba(16, 19, 15, 0.12);
+}
+
+.intent-agent-operated h2 {
+  max-width: 8ch;
+  margin-bottom: 20px;
+  font-size: clamp(2.1rem, 4vw, 3.7rem);
+  font-weight: 900;
+  line-height: 1.02;
+}
+
+.intent-agent-operated p {
+  max-width: 560px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.12rem;
+  line-height: 1.78;
+}
+
+.intent-agent-operated-list {
+  display: grid;
+  gap: 0;
+  border-left: 2px solid var(--ink);
+}
+
+.intent-agent-operated-list article {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.34fr) minmax(0, 0.66fr);
+  gap: 22px;
+  align-items: start;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 20px 0 20px 28px;
+}
+
+.intent-agent-operated-list article:last-child {
+  border-bottom: 0;
+}
+
+.intent-agent-operated-list strong {
+  color: var(--green-dark);
+  font-size: 1.02rem;
+  font-weight: 900;
+}
+
+.intent-agent-operated-list span {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.intent-core-position {
+  display: grid;
+  gap: 30px;
+}
+
+.intent-core-position > div:first-child {
+  width: 100%;
+}
+
+.intent-core-position h2 {
+  max-width: none;
+  margin-bottom: 0;
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1.02;
+}
+
+.intent-core-position .rich-text {
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  max-width: none;
+  border-top: 2px solid var(--ink);
+  padding-top: 24px;
+  font-size: 1.14rem;
+  line-height: 1.82;
+}
+
+.intent-core-position .rich-text p {
+  margin-bottom: 0;
+}
 .article-body h2 {
   margin-top: 2.2em;
   font-size: clamp(2rem, 4.5vw, 3rem);
@@ -1110,8 +1390,17 @@ html:lang(zh-CN) .article-body {
 
   .feature-grid,
   .self-hub-stats,
-  .proof-grid {
+  .proof-grid,
+  .intent-git-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .intent-ledger-list article {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .intent-ledger-list p {
+    grid-column: 2;
   }
 
   .self-hub {
@@ -1219,8 +1508,53 @@ html:lang(zh-CN) .article-body {
   .install-grid,
   .self-hub-stats,
   .proof-grid,
-  .lifecycle-row {
+  .lifecycle-row,
+  .intent-git-grid {
     grid-template-columns: 1fr;
+  }
+
+  .intent-home-hero h1 {
+    max-width: 12ch;
+    font-size: clamp(2.35rem, 12vw, 3.5rem);
+  }
+
+  .intent-ledger-list article {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px 0;
+  }
+
+  .intent-ledger-list p {
+    grid-column: auto;
+  }
+
+  .intent-git-grid article {
+    min-height: auto;
+  }
+
+  .intent-agent-operated-panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .intent-agent-operated h2 {
+    max-width: 100%;
+  }
+
+  .intent-agent-operated-list {
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .intent-agent-operated-list article {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 18px 0;
+  }
+
+  .intent-git-grid code {
+    margin-bottom: 18px;
   }
 
   .self-hub-panel {

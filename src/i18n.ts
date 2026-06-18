@@ -153,62 +153,89 @@ export const uiCopy: Record<Locale, {
 
 export const homeCopy = {
   en: {
-    metaTitle: "Mainline - Repo memory for coding agents",
-    metaDescription: "Mainline gives AI coding agents Git-native repo memory before edits: prior decisions, abandoned approaches, risks, and reviewer constraints.",
-    ogTitle: "Mainline: Repo Memory for AI",
-    ogDescription: "Git-native repo memory before AI coding agents edit code.",
-    twitterTitle: "Mainline: Git-native repo memory for coding agents",
-    twitterDescription: "Repo memory before the diff: prior decisions, risks, and constraints.",
-    eyebrow: "Git-native memory for coding agents",
-    heading: "Repo memory before the diff.",
-    lede: "Mainline gives coding agents the historical why before they edit code: abandoned approaches, superseded decisions, reviewer constraints, risks, and in-flight work.",
-    primaryCta: "Read the docs",
+    metaTitle: "Mainline - Git for the AI era",
+    metaDescription: "Mainline lets agents save developer intent and decisions alongside code in Git, giving teams Git-native collaboration for engineering judgment.",
+    ogTitle: "Mainline: Git for the AI era",
+    ogDescription: "Save agent decisions alongside code in Git.",
+    twitterTitle: "Mainline: Git for the AI era",
+    twitterDescription: "Do not store transcripts. Do not invent a memory service. Put durable engineering judgment back in the repo.",
+    eyebrow: "Git-native intent records",
+    heading: "Git for the AI era.",
+    lede: "Mainline lets agents automatically save developer intent and decisions alongside code in your Git repo.",
+    primaryCta: "See setup",
     secondaryCta: "Read the essay",
     install: "Install",
     installAria: "Install command",
     visualAria: "Mainline context preview",
-    terminalSnippet: `$ mainline context --current --json
-{
-  "anti_patterns": [
-    {
-      "what": "do not finish the Redis queue",
-      "why": "Redis was abandoned after replication lag duplicated billing events",
-      "severity": "high"
-    }
-  ],
-  "suggested_next_step": "use the Postgres advisory-lock path"
-}`,
+    terminalSnippet: `$ mainline preflight --json
+# Read repo history, decisions, and risks first
+
+$ mainline start "Clean up old export"
+$ mainline append "Keep legacy CSV until customer migration finishes"
+$ mainline seal
+# Write this judgment back to Git`,
     intentCard: {
-      label: "Pre-edit memory",
-      title: "The Redis trap",
+      label: "Data stored in your Git repo",
+      title: "Git-native workflow",
       rows: [
-        ["Agent sees", "redis.go + TODO"],
-        ["Mainline says", "abandoned path"],
-        ["Result", "avoid wrong diff"],
+        ["Stored as", "Git refs and notes"],
+        ["Collaboration", "fetch, branch, merge"],
+        ["Read/write", "agents use Git automatically"],
       ],
     },
     wedge: {
-      eyebrow: "The wedge",
-      heading: "Install once. Your agents remember repo intent before they edit.",
+      eyebrow: "Core position",
+      heading: "Not another memory system. Git carries agent memory.",
       paragraphs: [
-        "The human should not have to memorize another workflow. Mainline is a Git-native memory layer agents can call before non-trivial edits.",
-        "A good run feels simple: the agent asks what the repo already learned, makes the change, then records the new intent for the next agent.",
+        "Code history already lives in Git. Mainline puts each agent's important engineering judgment into the same collaboration base.",
+        "Teams do not need to save entire conversations or invent a separate shared service. Agents read historical judgment from Git, finish the work, then write the new judgment back to Git.",
       ],
       cards: [
-        ["Agent sees Redis TODO", "Current code says there is a queue to finish."],
-        ["Mainline returns history", "Redis was abandoned after duplicate billing events."],
-        ["Agent avoids the wrong path", "The next diff follows the current decision instead of reviving the old one."],
+        ["Agent is about to edit", "It first reads why this part of the code exists."],
+        ["Git syncs judgment", "Teammates, branches, and forks get the same decision history."],
+        ["Review starts with intent", "Reviewers no longer infer what the agent meant from a diff alone."],
       ],
     },
     metrics: [
-      ["Before", "Agents read repo memory before non-trivial edits."],
-      ["Avoid", "Abandoned paths and superseded decisions are visible before the diff."],
-      ["Owned", "Memory stays with the repo instead of one agent vendor."],
+      ["Record", "Agent intent, tradeoffs, and no-go zones are saved with code."],
+      ["Sync", "Team members get the same decision history through Git."],
+      ["Avoid", "Future agents see old traps and high-risk boundaries before editing."],
     ],
+    preview: {
+      decisionLedger: {
+        heading: "Mainline does not record code or AI conversations. It records the developer intent and key decisions agents distill from the work.",
+        intro: "Chat logs are too long, PR descriptions come too late, and code comments are too local. Mainline compresses the engineering judgment future agents need into intent records inside the repo.",
+        rows: [
+          ["Repeated dead ends", "Do not repeat abandoned routes", "Tried-and-abandoned approaches may never show up in code. Mainline records them, so the next agent sees the trap before walking into it."],
+          ["Live conflict detection", "Find logic conflicts before Git conflicts", "Another agent may have changed product logic and produced an intent before opening a PR. Other agents can see that intent early and avoid the conflict from the start."],
+          ["High-risk code traps", "Read module constraints before editing", "Some code looks odd and comments are incomplete. Mainline tells agents the explicit constraints each module carries."],
+          ["Review behind intent", "From reading code to reading intent", "Reviewers see not just the code diff, but the implementer's original goal, reasoning path, and key decisions."],
+        ],
+      },
+      gitNative: {
+        heading: "Collaborate on agent decisions the way you collaborate on code.",
+        intro: "Mainline reuses Git's mature collaboration model. No new memory database, no platform lock-in, and no need to put every agent transcript into the repo.",
+        cards: [
+          ["Fetch", "Receive sealed intents from the team and other agents."],
+          ["Branch", "Record this task's goal, pivots, and validation on the current branch."],
+          ["Merge", "Bind merged commits to the decisions that produced them."],
+          ["Fork", "External contributors can bring their own intents into upstream review."],
+        ],
+      },
+      agentOperated: {
+        heading: "Operated entirely by agents.",
+        text: "Mainline uses agent hooks, skills, and the CLI to read and write intent. Users keep their existing AI coding workflow: ask for work, inspect the diff, and review as usual.",
+        items: [
+          ["Agent hooks", "Bring repo intents into context at task start and before handoff."],
+          ["Skill", "Teach different agents when to read, when to write, and when to stop for human judgment."],
+          ["CLI", "Writes intents into Git refs and notes, then collaborates through fetch, branch, and merge."],
+        ],
+      },
+    },
     selfHub: {
       eyebrow: "Self-dogfood",
       heading: "Mainline publishes its own live intent Hub.",
-      text: "This is the Mainline Hub generated by the Mainline project itself, showing real intent records from day-to-day development. After your project adopts Mainline, it can generate the same kind of Hub to review historical decisions, risks, and work in progress.",
+      text: "This is the Mainline Hub generated by the Mainline project itself, showing real intent records from day-to-day development. After your project adopts Mainline, it can use the same view to inspect historical decisions, risks, and work in progress.",
       cta: "Open the live Hub",
       aria: "Live Mainline Hub statistics",
       live: "Live static snapshot",
@@ -264,8 +291,8 @@ export const homeCopy = {
       ],
     },
     audiences: [
-      ["For solo builders", "Preserve continuity between agents, branches, and future sessions. Your next agent should know why the last one abandoned an approach."],
-      ["For teams", "Make repo truth shared before review. See proposed work, file-level constraints, open risks, and intent coverage without Slack archaeology."],
+      ["For solo builders", "If today's agent abandons a plan, another agent three weeks later should know why."],
+      ["For teams", "Turn agent progress, historical constraints, and review logic into repo facts everyone can fetch."],
     ],
     choices: {
       eyebrow: "Our choices",
@@ -281,69 +308,96 @@ export const homeCopy = {
     },
     cta: {
       eyebrow: "Public alpha",
-      heading: "Coding agents should inherit engineering memory.",
-      text: "Mainline is usable today for early teams that want Git-native repo memory before agent-generated changes reach review.",
+      heading: "Code goes in Git. Agent judgment should too.",
+      text: "Mainline is for teams already using agents in real engineering workflows and starting to worry about broken context. Feedback is very welcome.",
       github: "View on GitHub",
       designPartner: "Become a design partner",
     },
   },
   zh: {
-    metaTitle: "Mainline - 让 AI 写代码前先知道前因后果",
-    metaDescription: "Mainline 把代码库里的关键决策、踩坑记录和禁区留在 Git 里，让下一个 AI agent 改代码前先看到。",
-    ogTitle: "Mainline：AI 项目记忆",
-    ogDescription: "让 AI agent 改代码前先看到项目历史和禁区。",
-    twitterTitle: "Mainline：给 coding agents 用的 Git 原生项目记忆",
-    twitterDescription: "先别出 diff，先看项目记忆、历史决策、风险和禁区。",
-    eyebrow: "给 AI agent 的项目记忆",
-    heading: "先别出 diff，先看项目记忆。",
-    lede: "代码只能告诉 AI 现在长什么样。Mainline 会把当时为什么这么做、哪些方案已经试废、哪些地方不能乱删，提前摆到 agent 面前。",
-    primaryCta: "阅读文档",
-    secondaryCta: "阅读文章",
+    metaTitle: "Mainline - 让 agent 的决策历史进入 Git",
+    metaDescription: "Mainline 把 agent 的意图、取舍、废弃路径和风险记录进 Git，让团队像协作代码一样协作项目判断。",
+    ogTitle: "Mainline：把 agent 决策历史放进 Git",
+    ogDescription: "让 agent 的意图、取舍、废弃路径和风险跟代码一起被 Git 保存和协作。",
+    twitterTitle: "Mainline：让 agent 的决策历史进入 Git",
+    twitterDescription: "不存一堆聊天记录，不另建记忆服务。把该记住的工程判断放回 repo。",
+    eyebrow: "Git 原生意图记录",
+    heading: "AI 时代的 Git",
+    lede: "Mainline 让 Agent 自动把开发者的意图和决策随着代码一起保存到 Git 仓库。",
+    primaryCta: "看接入方式",
+    secondaryCta: "读完整文章",
     install: "安装",
     installAria: "安装命令",
     visualAria: "Mainline context 预览",
-    terminalSnippet: `$ mainline context --current --json
-{
-  "anti_patterns": [
-    {
-      "what": "不要继续补 Redis queue",
-      "why": "Redis 已经因为 replication lag 导致重复 billing events 被放弃",
-      "severity": "high"
-    }
-  ],
-  "suggested_next_step": "走 Postgres advisory-lock 路线"
-}`,
+    terminalSnippet: `$ mainline preflight --json
+# 先读 repo 里的历史决策和风险
+
+$ mainline start "清理旧导出"
+$ mainline append "保留 legacy CSV 到客户迁移完成"
+$ mainline seal
+# 把这次判断写回 Git`,
     intentCard: {
-      label: "改之前先看",
-      title: "Redis trap",
+      label: "数据存储于 Git repo",
+      title: "Git 原生工作流",
       rows: [
-        ["Agent 看到", "redis.go 和 TODO"],
-        ["Mainline 提醒", "这条路已废弃"],
-        ["结果", "避开错误 diff"],
+        ["保存在", "Git refs 和 notes"],
+        ["协作方式", "fetch、branch、merge"],
+        ["读写方式", "agent 全自动从 Git 读写"],
       ],
     },
     wedge: {
-      eyebrow: "最小切入口",
-      heading: "安装一次，让 agent 改代码前自己先读项目记忆。",
+      eyebrow: "核心定位",
+      heading: "不是再造一个记忆系统，而是让 Git 承载 agent 记忆。",
       paragraphs: [
-        "人不应该再背一套复杂流程。Mainline 是放在 Git 里的项目记忆层，agent 在动大改动之前自己去读。",
-        "理想状态很简单：agent 先问这个 repo 以前发生过什么，再改代码，最后把这次新的判断留给下一个 agent。",
+        "代码的历史已经由 Git 保存。Mainline 做的是把 agent 每一次重要工程判断也放进同一个协作底座。",
+        "团队不需要保存整段对话，也不需要发明一套单独的共享服务。agent 读 Git 里的历史判断，完成工作后再把新的判断写回 Git。",
       ],
       cards: [
-        ["Agent 看到 Redis TODO", "当前代码看起来像有个 queue 还没补完。"],
-        ["Mainline 给出历史", "Redis 因为重复 billing events 已经被团队放弃。"],
-        ["Agent 不走回头路", "新的 diff 跟着当前决策走，而不是复活旧方案。"],
+        ["Agent 准备动手", "它先读到这块代码以前为什么这样写。"],
+        ["Git 同步判断", "同事、分支和 fork 都能拿到同一份决策历史。"],
+        ["Review 先看意图", "reviewer 不再只从 diff 里倒推 agent 到底想干什么。"],
       ],
     },
     metrics: [
-      ["改之前", "agent 先读项目记忆，再动手改代码。"],
-      ["避旧坑", "废弃方案和过期决策，会在出 diff 前被提醒。"],
-      ["归 repo", "记忆跟着代码库走，不锁在某个 agent 平台里。"],
+      ["记录", "agent 的意图、取舍和禁区随着代码一起保存。"],
+      ["同步", "团队成员通过 Git 拿到同一份决策历史。"],
+      ["规避", "未来 agent 改代码前先看到旧坑和高风险边界。"],
     ],
+    preview: {
+      decisionLedger: {
+        heading: "Mainline 不会记录代码、AI 对话，记录的是 agent 提取精炼的开发者意图、关键决策。",
+        intro: "聊天记录太长，PR 描述太晚，代码注释太局部。Mainline 把未来 agent 真正需要继承的工程判断压成 repo 里的 intent record。",
+        rows: [
+          ["重复错误路径", "不再重复已经放弃的路线", "已经尝试并最终放弃了的方案不会体现在代码里，但 mainline 会记录，下一次 agent 再走到这里时，会发现曾经踩过的坑。"],
+          ["实时冲突检测", "在 Git conflicts 之前发现逻辑冲突", "别人的 agent 已经改了某块产品逻辑，虽然还没提 PR，但已经产生了 intent，其它 agent 也能实时发现并从一开始就避免冲突。"],
+          ["高风险代码陷阱", "编辑前先读禁区", "某段代码看起来很奇怪，注释也没有很全面，但 mainline 会告诉 agent 项目每个模块明确的约束是什么。"],
+          ["review 背后意图", "从看代码到看意图", "reviewer 看到的不只是代码 diff，而是实现者的原始目标，思考路径、关键决策。"],
+        ],
+      },
+      gitNative: {
+        heading: "像协作代码一样协作 agent 的决策。",
+        intro: "Mainline 复用 Git 已经成熟的多人协作模型。没有新的记忆数据库，没有平台锁定，也不用把每个 agent 的完整会话搬进仓库。",
+        cards: [
+          ["Fetch", "拿到团队和其他 agent 已经 sealed 的 intent。"],
+          ["Branch", "在当前分支记录这次任务的目标、转向和验证。"],
+          ["Merge", "把合并进 main 的 commit 和当时的决策记录绑定。"],
+          ["Fork", "外部贡献者也能带着自己的 intent 进入 upstream review。"],
+        ],
+      },
+      agentOperated: {
+        heading: "完全由 agent 自己操作。",
+        text: "Mainline 通过 Agent hooks、skill 和 CLI 机制实现读写 intent。用户继续沿用原来的 AI coding 工作流，提需求、看 diff、做 review 都不受影响。",
+        items: [
+          ["Agent hooks", "在任务开始和提交前，把 repo 里的 intent 带进上下文。"],
+          ["Skill", "告诉不同 agent 什么时候读、什么时候写、什么时候停下来让人判断。"],
+          ["CLI", "负责把 intent 写进 Git refs 和 notes，并跟随 fetch、branch、merge 协作。"],
+        ],
+      },
+    },
     selfHub: {
       eyebrow: "自举证明",
       heading: "Mainline 会把自己的 intent Hub 发布出来。",
-      text: "这是 Mainline 项目自己生成的 Mainline Hub，展示真实开发过程中留下的 intent 记录。你的项目接入 Mainline 后，也会生成同样的 Hub，用来查看历史决策、风险和正在进行的工作。",
+      text: "这是 Mainline 项目自己生成的 Mainline Hub，展示真实开发过程中留下的 intent 记录。你的项目接入后，也能用同样的方式查看历史决策、风险和正在进行的工作。",
       cta: "打开实时 Hub",
       aria: "Mainline 实时 Hub 统计",
       live: "静态实时快照",
@@ -376,31 +430,31 @@ export const homeCopy = {
     },
     failure: {
       eyebrow: "核心失败模式",
-      heading: "代码看起来合理，历史原因却错了。",
+      heading: "Agent 写出了合理代码，却踩中了错误历史。",
       paragraphs: [
-        "coding agent 可以 grep repo、看到 TODO，然后补完一个半成品 Redis queue。但如果团队已经因为 replication lag 造成重复 billing events 而放弃 Redis，这正是错误动作。",
-        "代码搜索只能告诉 agent 现在有什么。Mainline 记录的是团队已经付过学费的经验：哪些路走不通，哪些东西不能轻易动。",
+        "coding agent 可以 grep repo、看到 TODO，然后补完一个半成品 Redis queue。但如果团队已经因为 replication lag 造成重复 billing events 而放弃 Redis，这次看似合理的修复就是错的。",
+        "代码搜索只能告诉 agent 现在有什么。Mainline 记录的是团队已经付过学费的经验：哪些路走不通，哪些东西不能轻易动，哪些功能只是看起来过时。",
       ],
     },
     features: [
-      ["改代码前先看历史", "agent 动手前先看到相关决策、风险、约束和明确不要做的事。"],
-      ["Review 不再猜心思", "reviewer 先看这次改动为什么存在，再看代码有没有做到位。"],
-      ["团队知道谁在改什么", "哪些 intent 正在进行、哪些 commit 没有解释、哪些地方风险高，一眼能看到。"],
-      ["几个月后还能接上", "未来的你或新同事回来时，不用翻 Slack 考古，也能知道当时为什么这么定。"],
+      ["避免重复旧错", "废弃方案、失败实验和 reviewer 禁区会在 agent 编辑前出现。"],
+      ["防止修过时功能", "agent 能看到某块代码是历史兼容、迁移残留，还是已经被新决策替代。"],
+      ["团队快速同步", "新人、reviewer 和另一个 agent 都能从 Git 里读到当前项目判断。"],
+      ["Review 看懂动机", "每个重要 diff 都能追到它背后的目标、取舍、验证和拒绝方案。"],
     ],
     workflow: {
       eyebrow: "Agent 工作流",
-      heading: "先问一句：这里以前发生过什么？",
+      heading: "让 agent 自然使用 Git，也自然继承决策历史。",
       steps: [
-        ["mainline context --current --json", "改之前，先读项目记忆。"],
-        ["mainline start \"Add JWT auth\"", "开始一项明确的工程工作。"],
-        ["mainline append \"Implemented middleware\"", "记录关键进展、转向和风险。"],
-        ["mainline seal", "把这次为什么这么做留给后来的人。"],
+        ["mainline preflight --json", "确认当前分支、历史决策和协作风险。"],
+        ["mainline start \"清理旧导出\"", "把用户目标变成一条明确 intent。"],
+        ["mainline append \"保留兼容 route\"", "记录关键发现、转向和验证。"],
+        ["mainline seal", "把这次为什么这么做写回 Git。"],
       ],
     },
     audiences: [
       ["给独立开发者", "今天这个 agent 放弃了某个方案，三周后的另一个 agent 也应该知道原因。"],
-      ["给团队", "别等 PR review 才发现两个人和两个 agent 在同一块代码上互相打架。"],
+      ["给团队", "把 agent 的工作进展、历史约束和 review 逻辑变成所有人都能 fetch 到的 repo 事实。"],
     ],
     choices: {
       eyebrow: "我们的取舍",
@@ -416,8 +470,8 @@ export const homeCopy = {
     },
     cta: {
       eyebrow: "Public alpha",
-      heading: "AI agent 不该只读代码，也该继承项目记忆。",
-      text: "Mainline 已经可以给早期团队试用。适合那些已经把 AI agent 用进真实工程流程、但开始担心上下文断掉的团队。",
+      heading: "代码进 Git，agent 的关键判断也应该进 Git。",
+      text: "Mainline 适合那些已经把 agent 用进真实工程流程、但开始担心上下文断掉的团队，期待您的反馈。",
       github: "查看 GitHub",
       designPartner: "成为设计伙伴",
     },
