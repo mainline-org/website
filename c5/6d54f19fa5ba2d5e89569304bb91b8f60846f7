@@ -1,0 +1,1 @@
+{"schema_version":1,"kind":"mainline.commit_note","intents":[{"intent_id":"int_ac8a902a","seal_result_hash":"sha256:049a54469f0d12d9c6c1fb61eb3e4919c1335f44562cddd8242a23f82d83f82c"}],"added_at":"2026-06-18T18:47:08Z","added_by":"actor_07c6e1c4","via":"pin_auto","match_strategy":"commit_hash","reconciled_at":"2026-06-18T18:47:08Z","reconciled_by":"actor_07c6e1c4"}
