@@ -175,7 +175,7 @@ $ mainline append "Keep legacy CSV until customer migration finishes"
 $ mainline seal
 # Write this judgment back to Git`,
     intentCard: {
-      label: "Data stored in your Git repo",
+      label: "Data stays in your Git repo",
       title: "Git-native workflow",
       rows: [
         ["Stored as", "Git refs and notes"],
@@ -185,10 +185,10 @@ $ mainline seal
     },
     wedge: {
       eyebrow: "Core position",
-      heading: "Not another memory system. Git carries agent memory.",
+      heading: "Not another memory system. Agent memory lives in Git.",
       paragraphs: [
-        "Code history already lives in Git. Mainline puts each agent's important engineering judgment into the same collaboration base.",
-        "Teams do not need to save entire conversations or invent a separate shared service. Agents read historical judgment from Git, finish the work, then write the new judgment back to Git.",
+        "Code history already lives in Git. Mainline puts each agent's important engineering judgment into the same shared history.",
+        "Teams do not need to save entire conversations or invent a separate shared service. Agents read prior decisions from Git, finish the work, then write the new judgment back to Git.",
       ],
       cards: [
         ["Agent is about to edit", "It first reads why this part of the code exists."],
@@ -203,13 +203,13 @@ $ mainline seal
     ],
     preview: {
       decisionLedger: {
-        heading: "Mainline does not record code or AI conversations. It records the developer intent and key decisions agents distill from the work.",
+        heading: "Mainline does not save code or AI chats. It saves the intent, tradeoffs, and key decisions future agents need.",
         intro: "Chat logs are too long, PR descriptions come too late, and code comments are too local. Mainline compresses the engineering judgment future agents need into intent records inside the repo.",
         rows: [
-          ["Repeated dead ends", "Do not repeat abandoned routes", "Tried-and-abandoned approaches may never show up in code. Mainline records them, so the next agent sees the trap before walking into it."],
-          ["Live conflict detection", "Find logic conflicts before Git conflicts", "Another agent may have changed product logic and produced an intent before opening a PR. Other agents can see that intent early and avoid the conflict from the start."],
+          ["Repeated dead ends", "Do not repeat abandoned paths", "Tried-and-abandoned approaches may never show up in code. Mainline records them, so the next agent sees the trap before walking into it."],
+          ["Live conflict detection", "Find logic conflicts before Git conflicts", "Another agent may already have changed product behavior and recorded an intent before a PR exists. Other agents can see that intent early and avoid the conflict from the start."],
           ["High-risk code traps", "Read module constraints before editing", "Some code looks odd and comments are incomplete. Mainline tells agents the explicit constraints each module carries."],
-          ["Review behind intent", "From reading code to reading intent", "Reviewers see not just the code diff, but the implementer's original goal, reasoning path, and key decisions."],
+          ["Review behind intent", "From reading code to reading intent", "Reviewers see not just the code diff, but the original goal, reasoning path, and key decisions behind the change."],
         ],
       },
       gitNative: {
@@ -223,12 +223,12 @@ $ mainline seal
         ],
       },
       agentOperated: {
-        heading: "Operated entirely by agents.",
+        heading: "Agents operate it themselves.",
         text: "Mainline uses agent hooks, skills, and the CLI to read and write intent. Users keep their existing AI coding workflow: ask for work, inspect the diff, and review as usual.",
         items: [
           ["Agent hooks", "Bring repo intents into context at task start and before handoff."],
           ["Skill", "Teach different agents when to read, when to write, and when to stop for human judgment."],
-          ["CLI", "Writes intents into Git refs and notes, then collaborates through fetch, branch, and merge."],
+          ["CLI", "Writes intents into Git refs and notes, so they move through fetch, branch, and merge."],
         ],
       },
     },
@@ -254,7 +254,7 @@ $ mainline seal
         },
         work: {
           label: "Work in progress",
-          text: "{count} proposed intents show what the team and agents are currently moving forward.",
+          text: "{count} proposed intents show what the team and agents are working on now.",
         },
       },
       stats: {
