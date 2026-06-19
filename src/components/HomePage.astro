@@ -12,6 +12,17 @@ const { locale } = Astro.props;
 const t = homeCopy[locale];
 const usesIntentHome = locale === "en" || locale === "zh" || locale === "es";
 const intentPreview = usesIntentHome ? homeCopy[locale].preview : null;
+const demoVideos: Partial<Record<Locale, { src: string; aria: string }>> = {
+  en: {
+    src: "/videos/mainline-demo-en.mp4",
+    aria: "Mainline demo video",
+  },
+  zh: {
+    src: "/videos/mainline-demo-zh.mp4",
+    aria: "Mainline 演示视频",
+  },
+};
+const demoVideo = demoVideos[locale] ?? null;
 const hubSnapshot = loadHubSnapshot();
 const dateLocales: Record<Locale, string> = {
   en: "en-US",
@@ -96,6 +107,12 @@ const pageJsonLd = webPageJsonLd({
       </div>
     </div>
   </section>
+
+  {demoVideo && (
+    <section class="section shell demo-video-section" aria-label={demoVideo.aria}>
+      <video class="demo-video" controls playsinline preload="metadata" src={demoVideo.src}></video>
+    </section>
+  )}
 
   <section class="proof-band">
     <div class="shell proof-grid">
