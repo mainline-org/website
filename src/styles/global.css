@@ -427,6 +427,20 @@ h1 {
   color: var(--paper);
 }
 
+.demo-video-section {
+  padding-top: 0;
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #0f120f;
+  box-shadow: 8px 8px 0 rgba(21, 21, 17, 0.16);
+}
+
 .proof-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1558,6 +1572,10 @@ html:lang(zh-CN) .intent-home-landing .intent-card h2 {
   }
 
   .self-hub-panel {
+    box-shadow: 5px 5px 0 rgba(21, 21, 17, 0.16);
+  }
+
+  .demo-video {
     box-shadow: 5px 5px 0 rgba(21, 21, 17, 0.16);
   }
 
